@@ -88,6 +88,8 @@ class NoticeSearchTest : BehaviorSpec({
                 it.role
             } shouldContainExactly listOf("system", "user")
             messages[0].content shouldContain "근거 번호를 [1] 처럼 붙인다"
+            messages[0].content shouldContain "같은 주제일 때만 답한다"
+            messages[0].content shouldContain "이미 지났다는 것"
             val user = messages[1].content
             user shouldContain "[지금] 2026-11-20 (금) 10:05 (한국시간)"
             user shouldContain "[1] 제목: 공지 1 (게시판 학사공지사항, 게시일 2026-11-10)"
@@ -102,6 +104,12 @@ class NoticeSearchTest : BehaviorSpec({
             val (answer, cited) = NoticeCitations.clean("마감은 11월 23일이에요 [2]. 장소는 본관 [7] [0]\n- 접수 [1][2]", sourceCount = 3)
             answer shouldBe "마감은 11월 23일이에요 [2]. 장소는 본관\n- 접수 [1][2]"
             cited shouldContainExactly listOf(2, 1)
+        }
+
+        Then("[1, 3] 처럼 묶어 쓴 번호는 [1][3] 으로 풀고, 그 안의 없는 번호도 지운다") {
+            val (answer, cited) = NoticeCitations.clean("접수 기간 [1, 3]. 장소 [2,9]. 문의 [1], [2]", sourceCount = 3)
+            answer shouldBe "접수 기간 [1][3]. 장소 [2]. 문의 [1], [2]"
+            cited shouldContainExactly listOf(1, 3, 2)
         }
 
         Then("근거 번호가 없으면 빈 목록이다") {
