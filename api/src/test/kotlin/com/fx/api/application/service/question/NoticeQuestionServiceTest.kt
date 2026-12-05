@@ -161,7 +161,7 @@ class NoticeQuestionServiceTest : BehaviorSpec({
     Given("가장 비슷한 공지도 기준보다 낮으면") {
         reset()
         every { persistencePort.countByAskerSince(any(), any(), any(), any()) } returns 1
-        every { persistencePort.searchChunks(any(), any(), any(), any(), any()) } returns listOf(hit(1, 0, 0.55))
+        every { persistencePort.searchChunks(any(), any(), any(), any(), any()) } returns listOf(hit(1, 0, 0.50))
 
         val result = service.prepare(PrepareQuestionCommand(app, "학교 와이파이 비밀번호"))
 

@@ -22,7 +22,9 @@ import java.time.Duration
  * @property answerTemperature · answerMaxOutputTokens 앱 · 웹이 AI 를 부를 때 쓰라고 함께 내려 주는 값
  * @property decayPerYear 기본 검색 설정: 공지가 올라온 지 1년마다 빼는 점수
  * @property titlePenalty 기본 검색 설정: 제목만 있는 청크에서 빼는 점수
- * @property minSimilarity 근거로 쓸 최소 코사인 유사도. 이보다 낮으면 NOT_FOUND (AI 를 부를 필요 없음)
+ * @property minSimilarity 근거로 쓸 최소 코사인 유사도. 이보다 낮으면 NOT_FOUND (AI 를 부를 필요 없음).
+ *   공지에 없는 질문과 답이 있는 질문의 유사도가 크게 겹쳐서, 확실히 먼 질문만 거르고 나머지는 답변 모델이 판단한다
+ *   (11/28 질문 59개: 0.60 은 답 있는 질문 4개를 거름, 0.53 은 0개를 거르고 없는 질문 3개는 여전히 거름)
  * @property topNotices 근거 공지 수 기본값
  * @property chunksPerNotice 근거 공지마다 프롬프트에 넣는 최대 청크 수
  * @property candidateChunks 점수 순으로 먼저 읽는 청크 수 (공지 단위로 묶기 전)
@@ -44,7 +46,7 @@ data class NoticeQuestionProperties(
     val answerMaxOutputTokens: Int = 700,
     val decayPerYear: Double = 0.04,
     val titlePenalty: Double = 0.0,
-    val minSimilarity: Double = 0.60,
+    val minSimilarity: Double = 0.53,
     val topNotices: Int = 5,
     val chunksPerNotice: Int = 3,
     val candidateChunks: Int = 150,
